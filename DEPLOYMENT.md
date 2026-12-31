@@ -2,7 +2,9 @@
 
 ## Estado
 
-Ambos repositorios están publicados en GitHub bajo `marianobattaglia`. El frontend está en `https://video-audio-dl.vercel.app` y el backend en `https://video-audio-dl-backend.onrender.com`. El backend adaptado responde a `/healthz` con `status: "ok"` y `authRequired: false`. El usuario confirmó el rechazo antibot de YouTube para `bzhObFFhXiw`, que funcionaba localmente. Autorizó un ajuste de compatibilidad con nightly/EJS/Node; está implementado para el próximo deploy. El recorrido completo sigue pendiente. Ver [HOST-QUALIFICATION.md](HOST-QUALIFICATION.md).
+El 31 de diciembre de 2026, `/healthz` respondió `status: "ok"` y `authRequired: true`. El Dockerfile local actualiza yt-dlp a `2026.12.12` y EJS a `0.9.0`, con versiones y sumas fijadas. La imagen se construyó y la suite local finalizó correctamente, con 47 pruebas de sesión privada, 39 de red y descargas controladas, 17 de playlists y 14 de entrega automática y ZIP, además de las comprobaciones de aislamiento, reinicio y auditoría. Son pruebas con fuentes controladas, sin YouTube real ni despliegue en Render. La respuesta de salud no informa la versión instalada y el bloqueo antibot puede persistir después de actualizar.
+
+Ambos repositorios están publicados en GitHub bajo `marianobattaglia`. El frontend está en `https://video-audio-dl.vercel.app` y el backend en `https://video-audio-dl-backend.onrender.com`. En una comprobación anterior, `/healthz` respondió con `authRequired: false`. El usuario confirmó el rechazo antibot de YouTube para `bzhObFFhXiw`, que funcionaba localmente, y autorizó un ajuste de compatibilidad con nightly/EJS/Node. El recorrido completo sigue pendiente. Ver [HOST-QUALIFICATION.md](HOST-QUALIFICATION.md).
 
 Los proyectos son carpetas hermanas: `video-audio-dl-frontend/` y `video-audio-dl-backend/`. Cada una tiene su propio `.git`, README y configuración. Publicá cada raíz en un remoto distinto con el mismo nombre que su proyecto. La carpeta contenedora conserva OpenSpec y no es un repositorio Git. Podés mantener ambas copias de trabajo en ubicaciones distintas.
 
@@ -123,3 +125,4 @@ La evidencia local no completa la calificación de Render ni demuestra que YouTu
 - Primer backend en Render: imagen construida; arranque rechazado por el firewall según el log aportado.
 
 La imagen original se construyó localmente tras corregir TMPDIR. La nueva imagen de proxy y aislamiento también se construyó: C compilado con advertencias tratadas como errores, checksum y versión de yt-dlp, soporte AES y revisión de sintaxis Python. En esa etapa todavía no se habían ejecutado pruebas automatizadas ni descargas con esa implementación; la sección fechada anterior incorpora la verificación local posterior. Las tareas de medición en el host y despliegue permanecen abiertas en OpenSpec.
+
