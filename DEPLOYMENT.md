@@ -2,6 +2,8 @@
 
 ## Estado
 
+El 31 de diciembre de 2026 se verificó que el servicio de Oregon estaba activo con el commit `ed29010`. Después de un rechazo antibot con indicadores de sesión inválida, el operador renovó la sesión y confirmó que la descarga volvió a funcionar. Este reporte no acredita los recorridos pendientes de playlists, modos de entrega ni la calificación completa del host. El frontend continúa apuntando al servicio de Oregon.
+
 El 31 de diciembre de 2026, `/healthz` respondió `status: "ok"` y `authRequired: true`. El Dockerfile local actualiza yt-dlp a `2026.12.12` y EJS a `0.9.0`, con versiones y sumas fijadas. La imagen se construyó y la suite local finalizó correctamente, con 47 pruebas de sesión privada, 39 de red y descargas controladas, 17 de playlists y 14 de entrega automática y ZIP, además de las comprobaciones de aislamiento, reinicio y auditoría. Son pruebas con fuentes controladas, sin YouTube real ni despliegue en Render. La respuesta de salud no informa la versión instalada y el bloqueo antibot puede persistir después de actualizar.
 
 Ambos repositorios están publicados en GitHub bajo `marianobattaglia`. El frontend está en `https://video-audio-dl.vercel.app` y el backend en `https://video-audio-dl-backend.onrender.com`. En una comprobación anterior, `/healthz` respondió con `authRequired: false`. El usuario confirmó el rechazo antibot de YouTube para `bzhObFFhXiw`, que funcionaba localmente, y autorizó un ajuste de compatibilidad con nightly/EJS/Node. El recorrido completo sigue pendiente. Ver [HOST-QUALIFICATION.md](HOST-QUALIFICATION.md).
