@@ -7,13 +7,13 @@ RUN gcc -std=c11 -O2 -Wall -Wextra -Werror /src/download-sandbox.c -o /download-
 
 FROM node:22-bookworm-slim
 
-# Official nightly; versions and hashes are updated together, never at runtime.
-ARG YTDLP_VERSION=2026.9.27.232945.dev0
-ARG YTDLP_WHEEL_URL=https://files.pythonhosted.org/packages/7d/87/c452ea389cd5b513e27d7d7f0d7038ff6be5d9ba48dd4417199283437270/yt_dlp-2026.9.27.232945.dev0-py3-none-any.whl
-ARG YTDLP_SHA256=7dc975d3957bd6b38d56011cd2af112950fe9ac44638c75c9fa8695180a865e6
-ARG YTDLP_EJS_VERSION=0.8.0
-ARG YTDLP_EJS_WHEEL_URL=https://files.pythonhosted.org/packages/e3/bd/520769863744b669440a924271a6159ddd82ad5ae26b4ac4d4b69e9f8d44/yt_dlp_ejs-0.8.0-py3-none-any.whl
-ARG YTDLP_EJS_SHA256=79300e5fca7f937a1eeede11f0456862c1b41107ce1d726871e0207424f4bdb4
+# Official stable release; versions and hashes are updated together, never at runtime.
+ARG YTDLP_VERSION=2026.12.12
+ARG YTDLP_WHEEL_URL=https://files.pythonhosted.org/packages/c8/b0/648ddb4e9c0a03af66f85e363f8034def1ca281c48e73118238e00676299/yt_dlp-2026.12.12-py3-none-any.whl
+ARG YTDLP_SHA256=76b13e5485f34841bf10807be1103bb9d8e0551c0aef9aedbfd0e8eb69d9d974
+ARG YTDLP_EJS_VERSION=0.9.0
+ARG YTDLP_EJS_WHEEL_URL=https://files.pythonhosted.org/packages/96/5b/283da7401a1450e3da44781dc95c6877ffb66769094e4cccf2a3f5443a66/yt_dlp_ejs-0.9.0-py3-none-any.whl
+ARG YTDLP_EJS_SHA256=26645e3c6ef8cf9fe1ecd99fbbc56c4e2571ee00d0e405bf042b8ceeed55659b
 ARG FFMPEG_PACKAGE_VERSION=7:5.1.9-0+deb12u1
 
 ENV NODE_ENV=production \
@@ -60,3 +60,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/healthz').then(r=>{if(!r.ok)process.exit(1);return r.json()}).then(d=>{if(d.status!=='ok')process.exit(1)}).catch(()=>process.exit(1))"
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint"]
 CMD ["node", "server.js"]
+
