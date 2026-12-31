@@ -40,7 +40,7 @@ Requisitos: Docker Engine con contenedores Linux y Docker Compose v2. El runtime
 
 `http://localhost:3000/healthz` devuelve JSON de salud sin exigir clave. La raíz `/` devuelve 404: el backend no sirve la interfaz. El puerto de Compose se publica solo en `127.0.0.1`. Para detenerlo, ejecutá `docker compose down` desde este repositorio.
 
-El contenedor fija en `Dockerfile` la nightly oficial `yt-dlp` 2026.9.27.232945.dev0, su dependencia exacta `yt-dlp-ejs` 0.8.0 y `ffmpeg` 7:5.1.9-0+deb12u1. Ambos wheels oficiales se verifican con SHA-256 y se comprueban sus versiones y los assets del solver durante la construcción. Incluye Python, AES y Node 22; yt-dlp usa exclusivamente `/usr/local/bin/node` para JavaScript. `TMPDIR=/tmp/yt-dlp` contiene el socket interno del proxy y no necesita permiso de ejecución. Para actualizar yt-dlp, actualizá juntos su versión, wheel, checksum y el EJS compatible, y reconstruí la imagen.
+El contenedor fija en `Dockerfile` la versión estable oficial `yt-dlp` 2026.12.12, su dependencia exacta `yt-dlp-ejs` 0.9.0 y `ffmpeg` 7:5.1.9-0+deb12u1. Ambos wheels oficiales se verifican con SHA-256 y se comprueban sus versiones y los assets del solver durante la construcción. Incluye Python, AES y Node 22; yt-dlp usa exclusivamente `/usr/local/bin/node` para JavaScript. `TMPDIR=/tmp/yt-dlp` contiene el socket interno del proxy y no necesita permiso de ejecución. Para actualizar yt-dlp, actualizá juntos su versión, wheel, checksum y el EJS compatible, y reconstruí la imagen.
 
 La API requiere Linux, el ejecutable de aislamiento compilado y el adaptador de yt-dlp incluidos en esta imagen. En Windows y macOS, usá Docker también para desarrollo; instalar solo Node, yt-dlp y FFmpeg ya no alcanza para iniciar la API. Los lanzadores originales de terminal siguen disponibles y son independientes de la API.
 
@@ -85,7 +85,7 @@ Docker Compose carga `.env`; Node directo y el host leen variables del proceso. 
 
 ### Sesión privada opcional
 
-La sesión está implementada y probada localmente con datos ficticios; todavía no fue publicada ni calificada en Render/Vercel. Mantener `YOUTUBE_COOKIES_FILE` vacío conserva el comportamiento sin cookies. Su uso obliga a proteger el acceso con clave, guardada por el frontend solo en memoria y borrada al recargar. El original debe estar fuera del repositorio y de los árboles temporales. Se generan copias privadas por trabajo, eliminadas tras detener todos los descendientes, y se validan archivos de salida antes de emitir tickets y servirlos. En modo sesión solo se registran campos permitidos y se generan nombres públicos por UUID.
+La sesión está implementada y probada localmente con datos ficticios. El operador informó una descarga funcional en producción después de renovar la sesión; la calificación completa en Render/Vercel sigue pendiente. Mantener `YOUTUBE_COOKIES_FILE` vacío conserva el comportamiento sin cookies. Su uso obliga a proteger el acceso con clave, guardada por el frontend solo en memoria y borrada al recargar. El original debe estar fuera del repositorio y de los árboles temporales. Se generan copias privadas por trabajo, eliminadas tras detener todos los descendientes, y se validan archivos de salida antes de emitir tickets y servirlos. En modo sesión solo se registran campos permitidos y se generan nombres públicos por UUID.
 
 Seguí [PRIVATE-SESSION.md](PRIVATE-SESSION.md) para calificar primero sin cookies, provisionar exclusivamente en Render Secret Files, proteger el panel con MFA, usar una cuenta dedicada y rotar/revocar o revertir manteniendo autorización. Cookies y claves nunca van en GitHub, frontend, build o chat. El proveedor y backend pueden leer la sesión; no hay garantía de superar el rechazo de YouTube. Las verificaciones reproducibles están en [tests/private-session/README.md](tests/private-session/README.md).
 
@@ -112,7 +112,7 @@ El permiso se consume antes de iniciar la entrega; se invalida al expirar, cance
 
 ## Candidato de despliegue: Render Free
 
-**Validación completa pendiente.** `render.yaml` prepara un Web Service Docker gratuito, con despliegue automático desactivado, salud en `/healthz` y acceso abierto (`AUTH_REQUIRED=false`). La API adaptada está desplegada y responde a salud, pero el usuario registró una verificación antibot de YouTube para el enlace previamente funcional en local. El ajuste de nightly/EJS/Node está preparado para el siguiente deploy. Las descargas y la validación completa del aislamiento en Render siguen pendientes.
+**Validación completa pendiente.** `render.yaml` prepara un Web Service Docker gratuito, con despliegue automático desactivado, salud en `/healthz` y acceso abierto (`AUTH_REQUIRED=false`). El servicio de producción usa acceso protegido. El operador informó que la descarga volvió a funcionar tras actualizar yt-dlp y renovar la sesión de YouTube. Las pruebas completas de playlists y la validación restante del host siguen pendientes.
 
 Registrá el nuevo arranque y las comprobaciones pendientes en [HOST-QUALIFICATION.md](HOST-QUALIFICATION.md). Si Render rechaza seccomp, la API se detendrá antes de escuchar; no existe una alternativa automática sin protección.
 
@@ -150,3 +150,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\descargar_windows.ps1
 Doble clic en `descargar_macos.command`. Los lanzadores necesitan `yt-dlp` en PATH y `ffmpeg` para audio MP3.
 
 Referencias: [Docker en Render](https://render.com/docs/docker), [Blueprints de Render](https://render.com/docs/blueprint-spec), [servicios web y puerto](https://render.com/docs/web-services).
+
